@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard | BookNest</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body>
+        <!-- Navbar -->
+        <header class="sticky top-0 z-50 bg-white shadow">
+            <nav class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+                <a href="/" class="text-2xl font-bold text-purple-700">BookNest</a>
+                <ul class="flex gap-6 text-sm font-medium">
+                    <li>
+                        <a href="./shop.html" class="text-gray-700 hover:text-purple-600">Shop</a>
+                    </li>
+                    <li>
+                        <a href="./dashboard.html" class="text-purple-700 font-semibold">Dashboard</a>
+                    </li>
+                    <li>
+                        <a href="#" id="logoutLink" class="text-red-500 hover:text-red-600">Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <!-- Hero -->
+        <section class="bg-gradient-to-r from-[#2A004F] via-purple-600 to-[#2A004F] text-white py-12 px-6 text-center">
+            <h1 class="text-3xl font-bold mb-2">Dashboard</h1>
+            <p id="welcomeUser" class="text-lg">Hi, user!</p>
+        </section>
+        <!-- Dashboard Content -->
+        <main class="max-w-6xl mx-auto py-12 px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Profile Card -->
+            <section class="bg-white shadow-lg rounded-xl p-6 flex flex-col items-center text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User Icon" class="w-24 h-24 rounded-full mb-4 border-4 border-purple-600">
+                <h2 class="text-xl font-semibold text-gray-800 mb-1" id="profileName">BookNest User</h2>
+                <p class="text-sm text-gray-500" id="userEmail">email@example.com</p>
+                <button id="logoutButton" class="mt-4 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full transition">
+                    Logout
+                </button>
+            </section>
+            <!-- Wishlist Section -->
+            <ul class="space-y-4 text-gray-700" id="bookList">
+                <li class="text-center text-gray-500"></li>
+            </ul>
+        </main>
+        <!-- Summary Cards -->
+        <section class="mt-10 max-w-6xl mx-auto px-4">
+            <h2 class="text-2xl font-bold text-purple-700 mb-6 text-center">📚 Account Summary</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                    <p class="text-4xl font-extrabold text-purple-700 mb-2 cart-count" id="cartCount">0</p>
+                    <p class="text-gray-600">Books in Cart</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                    <p class="text-4xl font-extrabold text-purple-700 mb-2 wishlist-count" id="wishlistCount">0</p>
+                    <p class="text-gray-600">Books in Wishlist</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 text-center">
+                    <p class="text-4xl font-extrabold text-purple-700 mb-2">✔️</p>
+                    <p class="text-gray-600">Happy Reading!</p>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="bg-gradient-to-r from-[#2A004F] via-purple-600 to-[#2A004F] text-white py-10 mt-16">
+            <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">BookNest</h2>
+                    <p class="text-sm text-purple-100">Your digital haven for book lovers. Discover, wishlist, and buy books with ease and joy.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <a href="./index.html" class="hover:underline text-purple-100">Home</a>
+                        </li>
+                        <li>
+                            <a href="./shop.html" class="hover:underline text-purple-100">Shop</a>
+                        </li>
+                        <li>
+                            <a href="/dashboard" class="hover:underline text-purple-100">Dashboard</a>
+                        </li>
+                        <li>
+                            <a href="./about us.html" class="hover:underline text-purple-100">About Us</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Contact</h3>
+                    <ul class="text-sm space-y-2">
+                        <li>
+                            Email:
+                            <a href="mailto:info@booknest.com" class="text-purple-100 hover:underline">info@booknest.com</a>
+                        </li>
+                        <li>
+                            Phone:
+                            <span class="text-purple-100">+234 123 456 7890</span>
+                        </li>
+                        <li>
+                            Location:
+                            <span class="text-purple-100">Lagos, Nigeria</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-10 text-center text-xs text-purple-200">
+                ©
+                <span id="year"></span>
+                BookNest. All rights reserved.
+            </div>
+        </footer>
+        <script type="module" src="./js/dashboard.js"></script>
+    </body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+        <style>
+
+@layer utilities {
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.7s ease-out forwards;
+  }
+}
+        </style>
+    </head>
+    <body>
+        <!-- Sticky Navbar -->
+        <!-- Navbar -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <a href="#">
+                            <img src="./images/BOOKNEST LOGO MAIN.png" alt="BookNest Logo" class="h-32 w-auto">
+                        </a>
+                    </div>
+                    <ul class="hidden md:flex gap-6 text-sm font-medium">
+                        <li>
+                            <a href="./index.html" class="text-gray-700 hover:text-purple-600">Home</a>
+                        </li>
+                        <li>
+                            <a href="./shop.html" class="text-gray-700 hover:text-purple-600">Shop</a>
+                        </li>
+                        <li>
+                            <a href="./about us.html" class="text-gray-700 hover:text-purple-600">About</a>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+                <ul class="flex flex-col gap-2 text-sm font-medium">
+                    <li>
+                        <a href="./index.html" class="text-gray-700 hover:text-purple-600">Home</a>
+                    </li>
+                    <li>
+                        <a href="./shop.html" class="text-gray-700 hover:text-purple-600">Shop</a>
+                    </li>
+                    <li>
+                        <a href="./about us.html" class="text-gray-700 hover:text-purple-600">About</a>
+                    </li>
+                </ul>
+            </div>
+        </header>
+        <!-- Hero Section -->
+        <section
+            class="bg-gradient-to-r from-[#4B006E] via-pink-500 to-[#4B006E] text-white py-20 px-6 text-center"
+            data-aos="fade-up"
+            data-aos-duration="1000"
+            data-aos-easing="ease-out-cubic"
+        >
+            <h1 class="text-4xl font-bold mb-4">Recommended For You</h1>
+            <p class="text-lg text-purple-200">Discover books tailored to your taste and reading history.</p>
+        </section>
+        <!-- Genre Filter Section -->
+        <section class="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50">
+            <div class="flex justify-center flex-wrap gap-4 py-6">
+                <button class="px-4 py-2 bg-purple-600 text-white rounded" data-genre-btn="all">All</button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded" data-genre-btn="romance">Romance</button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded" data-genre-btn="mystery">Mystery</button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded" data-genre-btn="fiction">Fiction</button>
+                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded" data-genre-btn="fantasy">Fantasy</button>
+            </div>
+        </section>
+        <!-- Recommendation Book Grid -->
+        <!-- ONLY the main section changed -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div
+                    class="book-card"
+                    data-genre="fiction"
+                    data-aos="zoom-in-up"
+                    data-aos-delay="100"
+                >
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl transition duration-300 hover:scale-105 p-4 text-center h-full">
+                        <img src="./images/TheSilentPatient01.jpg" alt="Fiction Book" class="h-48 w-full object-cover rounded mb-4">
+                        <h3 class="text-lg font-semibold">The Silent Patient</h3>
+                        <p class="text-sm text-gray-500">by Alex Michaelides</p>
+                        <p class="mt-2 text-purple-600 font-bold">$12.99</p>
+                        <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                    </div>
+                </div>
+                <div
+                    class="book-card"
+                    data-genre="romance"
+                    data-aos="zoom-in-up"
+                    data-aos-delay="200"
+                >
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl transition duration-300 hover:scale-105 p-4 text-center h-full">
+                        <img src="./images/HALF OF A YELLOW SUN (1).png" alt="Romance Book" class="h-48 w-full object-cover rounded mb-4">
+                        <h3 class="text-lg font-semibold">Half of a Yellow Sun</h3>
+                        <p class="text-sm text-gray-500">by Chimamanda Ngozi Adichie</p>
+                        <p class="mt-2 text-purple-600 font-bold">$9.99</p>
+                        <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                    </div>
+                </div>
+                <div
+                    class="book-card"
+                    data-genre="mystery"
+                    data-aos="zoom-in-up"
+                    data-aos-delay="300"
+                >
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl transition duration-300 hover:scale-105 p-4 text-center h-full">
+                        <img src="./images/Rich_Dad_Poor_Dad_Book_Summary_What_the_Rich_Teach_Their_Kids_About_Money_That_the_Poor_and_Middle_Class_Do_Not_600x.png" alt="Mystery Book" class="h-48 w-full object-cover rounded mb-4">
+                        <h3 class="text-lg font-semibold">Rich Dad Poor Dad</h3>
+                        <p class="text-sm text-gray-500">by Robert T. Kiyosaki</p>
+                        <p class="mt-2 text-purple-600 font-bold">$11.49</p>
+                        <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                    </div>
+                </div>
+                <div
+                    class="book-card"
+                    data-genre="fantasy"
+                    data-aos="zoom-in-up"
+                    data-aos-delay="400"
+                >
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl transition duration-300 hover:scale-105 p-4 text-center h-full">
+                        <img src="./images/harry potter.png" alt="Fantasy Book" class="h-48 w-full object-cover rounded mb-4">
+                        <h3 class="text-lg font-semibold">Harry Potter Stone</h3>
+                        <p class="text-sm text-gray-500">by J.K. Rowling</p>
+                        <p class="mt-2 text-purple-600 font-bold">$13.49</p>
+                        <button class="mt-4 w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-white text-purple-700 py-16 px-6 text-center" data-aos="fade-up">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Still Looking for the Perfect Read?</h2>
+                <p class="text-purple-500 mb-6 text-lg">Browse our full collection and uncover stories that speak to you.</p>
+                <a href="./shop.html" class="inline-block bg-purple-700 text-white font-semibold px-8 py-3 rounded-full hover:bg-gray-100 transition-all duration-300">
+                    Explore the Shop
+                </a>
+            </div>
+        </section>
+        <footer class="bg-gradient-to-r from-[#4B006E] via-pink-500 to-[#4B006E] text-white py-12 px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+                <!-- Brand Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">BookNest</h3>
+                    <p class="text-sm text-purple-200">
+                        Your digital reading haven. Discover, read, and grow with a curated library made for book lovers.
+                    </p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-3 text-white">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-purple-100">
+                        <li>
+                            <a href="./index.html" class="hover:text-white">Home</a>
+                        </li>
+                        <li>
+                            <a href="./shop.html" class="hover:text-white">Shop</a>
+                        </li>
+                        <li>
+                            <a href="./about us.html" class="hover:text-white">About</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Genres -->
+                <div>
+                    <h4 class="font-semibold mb-3 text-white">Genres</h4>
+                    <ul class="space-y-2 text-sm text-purple-100">
+                        <li>
+                            <a href="#" class="hover:text-white">Romance</a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-white">Mystery</a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-white">Fiction</a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-white">Fantasy</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Newsletter -->
+                <form id="recommendationNewsletterForm">
+                    <input
+                        type="email"
+                        id="recommendationNewsletterEmail"
+                        placeholder="Your email"
+                        class="w-full p-2 rounded text-gray-800 mb-3"
+                    >
+                    <button type="submit" class="w-full bg-purple-700 text-white font-semibold py-2 rounded hover:bg-gray-100 transition-all">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+            <div class="text-center text-sm text-purple-200 mt-10">
+                &copy; 2025 BookNest. All rights reserved.
+            </div>
+        </footer>
+        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+        <script>
+  AOS.init();
+        </script>
+        <script type="module" src="./js/recommendation.js"></script>
+    </body>
+</html>

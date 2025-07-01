@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BookNest Cart</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body>
+        <!-- Sticky Navbar -->
+        <header class="sticky top-0 z-50 bg-white shadow-md">
+            <nav class="max-w-7xl mx-auto px-4 py-2 h-20 flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 h-full flex items-center">
+                    <a href="./index.html">
+                        <img src="./images/BOOKNEST LOGO MAIN.png" alt="BookNest Logo" class="max-h-16 sm:max-h-28 lg:max-h-24 w-auto object-contain">
+                    </a>
+                </div>
+                <!-- Nav Links -->
+                <ul class="flex gap-6 text-sm font-medium">
+                    <li>
+                        <a href="/" class="hover:text-purple-600 text-gray-700">Home</a>
+                    </li>
+                    <li>
+                        <a href="./shop.html" class="hover:text-purple-600 text-gray-700">Shop</a>
+                    </li>
+                    <li>
+                        <a href="./cart .html" class="text-purple-700 font-semibold">Cart</a>
+                    </li>
+                    <li>
+                        <a href="./dashboard.html" class="hover:text-purple-600 text-gray-700">Dashboard</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-[#4B006E] via-pink-500 to-[#4B006E] text-white py-20 text-center px-6">
+            <h1 class="text-4xl font-bold mb-4">Your Cart</h1>
+            <p class="text-lg text-purple-200">Review your selections to buy or borrow the books you love.</p>
+        </section>
+        <!-- Books to Buy Section -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Books to Buy</h2>
+                <!-- 🟨 Add this container for JS to render -->
+                <div id="cart-items" class="grid gap-6"></div>
+                <div class="mt-8 flex flex-col sm:flex-row justify-between items-center border-t pt-6">
+                    <p class="text-lg font-semibold text-gray-800">
+                        Total:
+                        <span class="cart-summary-total">$0.00</span>
+                    </p>
+                    <a href="./checkout.html">
+                        <button class="mt-4 sm:mt-0 bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded">
+                            Proceed to Checkout
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- JS Logic -->
+        <script src="./js/cart.js"></script>
+    </body>
+</html>

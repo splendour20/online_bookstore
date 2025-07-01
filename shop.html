@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <!-- AOS CSS -->
+        <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+        <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body>
+        <!-- Responsive Sticky Navbar -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <a href="#">
+                            <img src="./images/BOOKNEST LOGO MAIN.png" alt="BookNest Logo" class="h-32 w-auto">
+                        </a>
+                    </div>
+                    <!-- Desktop Nav: Center links and search -->
+                    <div class="hidden md:flex items-center space-x-6 flex-1 justify-center">
+                        <nav class="flex space-x-6 text-gray-800 font-medium">
+                            <a href="./index.html" class="hover:text-purple-600">Home</a>
+                            <a href="./wishlist.html" class="hover:text-purple-600">wishlist</a>
+                            <a href="./RECOMMENDATIONS.HTML" class="hover:text-purple-600">Recommendations</a>
+                        </nav>
+                        <!-- Search Bar (Desktop) -->
+                        <div class="relative hidden lg:block">
+                            <input
+                                id="searchInput"
+                                type="text"
+                                placeholder="Search books..."
+                                class="px-4 py-2 border rounded-full w-64 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                            >
+                            <svg
+                                class="absolute right-3 top-2.5 h-5 w-5 text-gray-500"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"
+                                />
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Right Icons -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Search Icon (Visible on small screens) -->
+                        <button class="block lg:hidden text-gray-700">
+                            <svg
+                                class="h-6 w-6"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"
+                                />
+                            </svg>
+                        </button>
+                        <!-- Cart Icon -->
+                        <a href="./cart .html" title="Cart">
+                            <svg
+                                class="h-6 w-6 text-gray-800 hover:text-purple-600"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.6 18.6A1 1 0 007 20h10a1 1 0 001-.8L19 13M9 21a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2z"
+                                />
+                            </svg>
+                        </a>
+                        <!-- Profile Icon -->
+                        <a href="./login.html" title="Account">
+                            <svg
+                                class="h-6 w-6 text-gray-800 hover:text-purple-600"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5.121 17.804A4 4 0 015 15v-1a4 4 0 014-4h6a4 4 0 014 4v1a4 4 0 01-.121.804M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                                />
+                            </svg>
+                        </a>
+                        <!-- Mobile Hamburger -->
+                        <button id="menu-toggle" class="md:hidden focus:outline-none">
+                            <svg
+                                class="h-6 w-6 text-gray-800"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mobile Search Input (toggle visibility) -->
+                <div id="mobile-search" class="w-full mt-2 hidden md:hidden">
+                    <input
+                        id="mobileSearchInput"
+                        type="text"
+                        placeholder="Search books..."
+                        class="w-full px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    >
+                </div>
+                <!-- Mobile Menu -->
+                <nav id="mobile-menu" class="hidden md:hidden mt-2 space-y-2 pb-4 text-gray-700 font-medium">
+                    <a href="./index.html" class="block px-4 py-2 hover:text-purple-600">Home</a>
+                    <a href="./shop.html" class="block px-4 py-2 hover:text-purple-600">Shop</a>
+                    <a href="./RECOMMENDATIONS.HTML" class="block px-4 py-2 hover:text-purple-600">Recommendations</a>
+                    <a href="./cart .html" class="block px-4 py-2 hover:text-purple-600">Cart</a>
+                    <a href="./login.html" class="block px-4 py-2 hover:text-purple-600">Account</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- Shop Page Header -->
+    <section class="bg-gradient-to-r from-[#4B006E] via-pink-500 to-[#4B006E] py-20 px-4 sm:px-6 lg:px-8 text-white" data-aos="fade-down" data-aos-duration="800">
+        <div class="max-w-7xl mx-auto">
+            <!-- Page Title & Subtitle -->
+            <div class="text-center">
+                <h1
+                    class="text-4xl sm:text-5xl font-bold text-white mb-4"
+                    data-aos="fade-up"
+                    data-aos-delay="200"
+                    data-aos-duration="1000"
+                >
+                    Shop All Books
+                </h1>
+                <p
+                    class="text-lg sm:text-xl text-purple-200"
+                    data-aos="fade-up"
+                    data-aos-delay="400"
+                    data-aos-duration="1000"
+                >
+                    Find your next great read from our full collection.
+                </p>
+            </div>
+        </div>
+    </section>
+    <div class="mb-6 mt-12 flex flex-wrap justify-center gap-4">
+        <button class="genre-btn bg-purple-200 text-purple-700 px-4 py-2 rounded-full hover:bg-purple-500" data-genre="all">All</button>
+        <button class="genre-btn bg-purple-200 text-purple-700 px-4 py-2 rounded-full hover:bg-purple-500" data-genre="fiction">Fiction</button>
+        <button class="genre-btn bg-purple-200 text-purple-700 px-4 py-2 rounded-full hover:bg-purple-500" data-genre="mystery">Mystery</button>
+        <button class="genre-btn bg-purple-200 text-purple-700 px-4 py-2 rounded-full hover:bg-purple-500" data-genre="romance">Romance</button>
+        <button class="genre-btn bg-purple-200 text-purple-700 px-4 py-2 rounded-full hover:bg-purple-500" data-genre="fantasy">Fantasy</button>
+    </div>
+    <!-- Book Section -->
+    <section class="bg-gray-50 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Repeat 12 books with staggered animation -->
+                <!-- Book 1 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="fiction"
+                    data-aos="zoom-in"
+                    data-aos-delay="100"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/power of now.jpg" alt="The Power of Now" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">The Power of Now</h3>
+                    <p class="text-sm text-gray-500">by Eckhart Tolle</p>
+                    <p class="mt-2 text-purple-600 font-bold">$12.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 2 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-aos="zoom-in"
+                    data-genre="mystery"
+                    data-aos-delay="200"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/atomic-habits_gallery_hi-res_04.jpg" alt="Atomic Habits" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">Atomic Habits</h3>
+                    <p class="text-sm text-gray-500">by James Clear</p>
+                    <p class="mt-2 text-purple-600 font-bold">$14.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 3 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="romance"
+                    data-aos="zoom-in"
+                    data-aos-delay="300"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/alchemist.jpg" alt="The Alchemist" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">The Alchemist</h3>
+                    <p class="text-sm text-gray-500">by Paulo Coelho</p>
+                    <p class="mt-2 text-purple-600 font-bold">$10.00</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 4 to 12 (repeat with slight delay and same image for now) -->
+                <!-- Update these with different book info/images later -->
+                <!-- Book 4 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="fiction"
+                    data-aos="zoom-in"
+                    data-aos-delay="400"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/Rich_Dad_Poor_Dad_Book_Summary_What_the_Rich_Teach_Their_Kids_About_Money_That_the_Poor_and_Middle_Class_Do_Not_600x.png" alt="Book 4" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">Rich Dad Poor Dad</h3>
+                    <p class="text-sm text-gray-500">by Robert T. Kiyosaki</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="fantasy"
+                    data-aos="zoom-in"
+                    data-aos-delay="500"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/HALF OF A YELLOW SUN (1).png" alt="Book 5" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">Half of a Yellow sun</h3>
+                    <p class="text-sm text-gray-500">by Chimamanda Ngozi Adichie</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 6 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="Romance"
+                    data-aos="zoom-in"
+                    data-aos-delay="600"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/TheSilentPatient01.jpg" alt="Book 6" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">The silent patient</h3>
+                    <p class="text-sm text-gray-500">by Alex Michaelides</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 7-->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="mystery"
+                    data-aos="zoom-in"
+                    data-aos-delay="600"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/download-28.png" alt="Book 6" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">Where the crowdads sing</h3>
+                    <p class="text-sm text-gray-500">by Delia Owens</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 8-->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="romance"
+                    data-aos="zoom-in"
+                    data-aos-delay="600"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/the overstay.png" alt="Book 6" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">The overstory</h3>
+                    <p class="text-sm text-gray-500">Richard Powers</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 9-->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="fiction"
+                    data-aos="zoom-in"
+                    data-aos-delay="600"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/harry potter.png" alt="Book 6" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">Harry potter and the cursed</h3>
+                    <p class="text-sm text-gray-500">JK Rowlings & co.</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 10 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="fantasy"
+                    data-aos="zoom-in"
+                    data-aos-delay="600"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/duplex.png" alt="Book 6" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">Duplex</h3>
+                    <p class="text-sm text-gray-500">by Kathryn Davies</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 11 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="mystery"
+                    data-aos="zoom-in"
+                    data-aos-delay="600"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/solar bones.png" alt="Book 6" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">Solar Bones</h3>
+                    <p class="text-sm text-gray-500">by Mac M.C Corniack</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <!-- Book 12 -->
+                <div
+                    class="book-card bg-white rounded-lg shadow hover:shadow-xl transform transition duration-300 hover:scale-105 p-4 flex flex-col items-center text-center"
+                    data-genre="fiction"
+                    data-aos="zoom-in"
+                    data-aos-delay="600"
+                    data-aos-duration="800"
+                >
+                    <img src="./images/the tigers wife.png" alt="Book 6" class="h-48 w-full object-cover rounded mb-4">
+                    <h3 class="text-lg font-semibold">The Tiger's wife</h3>
+                    <p class="text-sm text-gray-500">by Tea Obrent</p>
+                    <p class="mt-2 text-purple-600 font-bold">$11.99</p>
+                    <div class="mt-4 space-y-2 w-full">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded">Add to Cart</button>
+                        <button class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded">Wishlist</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+        <section class="mt-20 bg-purple-50 py-12 px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-duration="1000">
+            <h3 class="text-2xl font-bold text-purple-800 mb-2" data-aos="zoom-in" data-aos-delay="200">Stay in the loop!</h3>
+            <p class="text-gray-700 mb-6" data-aos="fade-up" data-aos-delay="400">Get updates on new arrivals, author picks, and special discounts.</p>
+            <form
+                id="newsletterForm"
+                class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto"
+                data-aos="fade-up"
+                data-aos-delay="600"
+            >
+                <input
+                    id="newsletterEmail"
+                    type="email"
+                    placeholder="Enter your email"
+                    class="w-full px-4 py-2 border rounded shadow-sm focus:ring-purple-500"
+                >
+                <button type="submit" class="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition duration-300">
+                    Subscribe
+                </button>
+            </form>
+        </section>
+        <footer class="bg-gradient-to-r from-purple-800 to-pink-600 text-white py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+                <!-- Logo & Description -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-4">BookNest</h2>
+                    <p class="text-sm leading-relaxed text-gray-200">
+                        Your digital haven for discovering, reading, and enjoying the world of books. Browse collections, borrow titles, or shop your favorite reads.
+                    </p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <a href="./index.html" class="hover:text-pink-300 transition">Home</a>
+                        </li>
+                        <li>
+                            <a href="./shop.html" class="hover:text-pink-300 transition">Shop</a>
+                        </li>
+                        <li>
+                            <a href="./about us.html" class="hover:text-pink-300 transition">About Us</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <a href="#" class="hover:text-pink-300 transition">FAQs</a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-pink-300 transition">Shipping & Returns</a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-pink-300 transition">Terms of Service</a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-pink-300 transition">Privacy Policy</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Footer Bottom -->
+                <div class="mt-12 border-t border-white/10 pt-6 text-center text-sm text-gray-300">
+                    © 2025 BookNest. All rights reserved.
+                </div>
+            </footer>
+            <!-- AOS JS (before </body>) -->
+            <script>
+  AOS.init();
+            </script>
+            <script type="module" src="./js/shop.js"></script>
+        </html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BookNest | Login</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+        </style>
+        <!-- Firebase SDKs -->
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    </head>
+    <body class="bg-gray-50 text-gray-800">
+        <!-- Sticky Navbar -->
+        <header class="sticky top-0 z-50 bg-white shadow-md">
+            <nav class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+                <a href="./index.html" class="text-2xl font-bold text-purple-700">BookNest</a>
+                <ul class="flex gap-6 text-sm font-medium">
+                    <li>
+                        <a href="./shop.html" class="text-gray-700 hover:text-purple-600">Shop</a>
+                    </li>
+                    <li>
+                        <a href="./cart .html" class="text-gray-700 hover:text-purple-600">Cart</a>
+                    </li>
+                    <li>
+                        <a href="./wishlist.html" class="text-gray-700 hover:text-purple-600">wishlist</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <!-- Login Hero Section -->
+        <section class="bg-gradient-to-r from-purple-800 to-pink-600 text-white py-20 px-6 text-center fade-in">
+            <div class="relative z-10">
+                <h1 class="text-4xl font-bold mb-4">Login to BookNest</h1>
+                <p class="text-lg text-purple-200">Access your account and explore your digital library</p>
+            </div>
+        </section>
+        <!-- Login Form -->
+        <section class="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50" data-aos="fade-up" data-aos-delay="100">
+            <div class="max-w-md mx-auto bg-white shadow-md rounded-lg p-8">
+                <h2 class="text-2xl font-bold text-center mb-6 text-purple-800">Welcome Back</h2>
+                <!-- ✅ Login Form -->
+                <form class="space-y-6" id="login-form">
+                    <!-- Email Field -->
+                    <div>
+                        <label for="email" class="block mb-1 font-medium text-gray-700">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            required
+                            class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-600"
+                        >
+                    </div>
+                    <!-- Password Field -->
+                    <div>
+                        <label for="password" class="block mb-1 font-medium text-gray-700">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="••••••••"
+                            required
+                            class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-600"
+                        >
+                    </div>
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded transition-all duration-300">
+                        Login
+                    </button>
+                </form>
+            </div>
+        </section>
+        <!-- Links -->
+        <div class="text-center text-sm text-gray-600 mt-4">
+            <a href="./reset-password.html" class="text-purple-600 hover:underline">Forgot your password?</a>
+        </div>
+        <div class="text-center text-sm text-gray-600 mt-2">
+            Don't have an account?
+            <a href="./sign up.html" class="text-purple-600 hover:underline">Sign up</a>
+        </div>
+        <!-- Your external JS file -->
+        <script src="./js/LOGIN.JS"></script>
+    </body>
+</html>

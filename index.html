@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>BookNest - Online Book Store</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- AOS Animation CSS -->
+        <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <style>
+            @keyframes pulse-soft {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+.pulse-hover:hover {
+  animation: pulse-soft 0.6s ease-in-out;
+}
+        </style>
+    </head>
+    <body class="bg-gray-100 text-gray-900">
+        <!-- Navbar -->
+        <header class="bg-white shadow-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <a href="./index.html">
+                            <img src="./images/BOOKNEST LOGO MAIN.png" alt="BookNest Logo" class="h-20 sm:h-24 lg:h-28 w-auto">
+                        </a>
+                    </div>
+                    <!-- Center Nav Links (desktop) -->
+                    <div class="hidden md:flex items-center flex-1 justify-center space-x-8">
+                        <nav class="flex space-x-6 text-sm lg:text-base font-medium">
+                            <a href="./wishlist.html" class="hover:text-indigo-600 transition">Wishlist</a>
+                            <a href="./shop.html" class="hover:text-indigo-600 transition">Shop</a>
+                            <a href="./RECOMMENDATIONS.HTML" class="hover:text-indigo-600 transition">Recommendations</a>
+                            <a href="./about us.html" class="hover:text-indigo-600 transition">About Us</a>
+                        </nav>
+                    </div>
+                    <!-- Right Icons (desktop) -->
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="./cart .html" title="Cart">
+                            <svg
+                                class="h-6 w-6 text-gray-800 hover:text-purple-600 transition"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.3 5.6A1 1 0 007 20h10a1 1 0 001-.8L19 13M9 21a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2z"
+                                />
+                            </svg>
+                        </a>
+                        <a href="./login.html" title="Login/Profile">
+                            <svg
+                                class="h-6 w-6 text-gray-800 hover:text-purple-600 transition"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5.121 17.804A4 4 0 015 15v-1a4 4 0 014-4h6a4 4 0 014 4v1a4 4 0 01-.121.804M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                                />
+                            </svg>
+                        </a>
+                    </div>
+                    <!-- Mobile Hamburger -->
+                    <div class="md:hidden">
+                        <button id="menu-toggle" class="focus:outline-none">
+                            <svg
+                                class="h-6 w-6 text-gray-800"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <!-- Mobile Nav -->
+                <nav id="mobile-menu" class="hidden md:hidden mt-4 space-y-3 pb-4 text-center text-base">
+                    <a href="./index.html" class="block py-2 hover:text-indigo-600 transition">Wishlist</a>
+                    <a href="./RECOMMENDATIONS.HTML" class="block py-2 hover:text-indigo-600 transition">Recommendations</a>
+                    <a href="./shop.html" class="block py-2 hover:text-indigo-600 transition">Shop</a>
+                    <a href="./cart.html" class="block py-2 hover:text-indigo-600 transition">Cart</a>
+                    <a href="./login.html" class="block py-2 hover:text-indigo-600 transition">Profile/Login</a>
+                </nav>
+            </div>
+        </header>
+        <!-- Hero Section using your downloaded background -->
+        <section class="bg-cover bg-center bg-no-repeat text-white h-[36rem] flex items-center" style="background-image: url('./images/abstract-gradient-neon-lights.jpg');">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center w-full h-full">
+                <!-- Text Section -->
+                <div
+                    class="w-full md:w-1/2 mb-8 md:mb-0"
+                    data-aos="fade-up"
+                    data-aos-duration="1000"
+                    data-aos-delay="200"
+                >
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to BookNest</h1>
+                    <p class="text-white mb-6 text-2xl">
+                        Explore a world of books tailored just for you. From best sellers to hidden gems, find the stories that inspire and delight.
+                    </p>
+                    <!-- Explore More Button -->
+                    <a href="./shop.html">
+                        <button class="bg-purple-100 hover:bg-purple-200 text-purple-700 font-semibold py-3 px-8 rounded-full transition duration-300 shadow-lg">
+                            Explore More
+                        </button>
+                    </a>
+                </div>
+                <!-- Image Section -->
+                <div
+                    class="w-full md:w-1/2 mb-8 md:mb-0 flex justify-center items-center h-full"
+                    data-aos="fade-left"
+                    data-aos-duration="1000"
+                    data-aos-delay="400"
+                >
+                    <img src="./images/hero img booknest.png" alt="hero img" class="h-full w-auto object-cover rounded-lg">
+                </div>
+            </div>
+        </section>
+        <!-- Features Section -->
+        <!-- Features Section -->
+        <section class="bg-white py-16" data-aos="fade-up">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-purple-800 mb-12">Features</h2>
+                <div class="grid gap-8 md:grid-cols-3 text-center">
+                    <!-- Feature 1: Return & Refund -->
+                    <div class="p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex justify-center mb-4">
+                            <svg
+                                class="w-12 h-12 text-purple-700"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M3 10h13M3 6h13m-6 8h6m-6 4h6M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Return & Refund</h3>
+                        <p class="text-black">
+                            Hassle-free return and refund policy to keep your shopping worry-free.
+                        </p>
+                    </div>
+                    <!-- Feature 2: Easy Checkout -->
+                    <div class="p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex justify-center mb-4">
+                            <svg
+                                class="w-12 h-12 text-purple-700"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M3 3h18M3 6h18M5 6v14a2 2 0 002 2h10a2 2 0 002-2V6"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Easy Checkout</h3>
+                        <p class="text-gray-600">
+                            A smooth and intuitive checkout experience made just for you.
+                        </p>
+                    </div>
+                    <!-- Feature 3: Secure Payment -->
+                    <div class="p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex justify-center mb-4">
+                            <svg
+                                class="w-12 h-12 text-purple-700"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                            >
+                                <path d="M12 15v2m-6-6a6 6 0 1112 0v4H6v-4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Secure Payment</h3>
+                        <p class="text-gray-600">
+                            Your payments are encrypted and 100% secure at all times.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Books Section -->
+        <section class="py-16 bg-cover bg-center bg-no-repeat" style="background-image: url('./images/abstract-gradient-neon-lights.jpg');" data-aos="fade-up">
+            <div class="backdrop-blur-md rounded-lg max-w-7xl mx-auto px-6 py-10">
+                <h2 class="text-3xl font-bold text-center text-white mb-10">Featured Books</h2>
+                <div class="grid gap-8 md:grid-cols-3">
+                    <!-- Book Card 1 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col justify-between h-full" data-aos="fade-up" data-aos-delay="100">
+                        <img src="./images/TheSilentPatient01.jpg" alt="The Silent Patient" class="h-48 w-full object-cover rounded-md mb-4">
+                        <div class="flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-semibold text-purple-800">The Silent Patient</h3>
+                                <p class="text-sm text-gray-600 mb-2">by Alex Michaelides</p>
+                                <p class="text-purple-700 font-semibold mb-2">$14.99</p>
+                                <p class="text-sm text-gray-500 mb-4">A thrilling psychological story about silence and suspense.</p>
+                            </div>
+                            <button
+                                class="add-to-cart w-full mt-2 bg-purple-600 hover:bg-indigo-700 text-white py-2 rounded-full text-sm"
+                                data-id="book1"
+                                data-title="The Silent Patient"
+                                data-price="14.99"
+                                data-image="./images/TheSilentPatient01.jpg"
+                            >
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Book Card 2 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col justify-between h-full" data-aos="fade-up" data-aos-delay="200">
+                        <img src="./images/atomic-habits_gallery_hi-res_04.jpg" alt="Atomic Habits" class="h-48 w-full object-cover rounded-md mb-4">
+                        <div class="flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-semibold text-purple-800">Atomic Habits</h3>
+                                <p class="text-sm text-gray-600 mb-2">by James Clear</p>
+                                <p class="text-purple-700 font-semibold mb-2">$18.50</p>
+                                <p class="text-sm text-gray-500 mb-4">Learn how tiny changes make big differences in your life.</p>
+                            </div>
+                            <button
+                                class="add-to-cart w-full mt-2 bg-purple-600 hover:bg-indigo-700 text-white py-2 rounded-full text-sm"
+                                data-id="book2"
+                                data-title="Atomic Habits"
+                                data-price="18.50"
+                                data-image="./images/atomic-habits_gallery_hi-res_04.jpg"
+                            >
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Book Card 3 -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col justify-between h-full" data-aos="fade-up" data-aos-delay="300">
+                        <img src="./images/download-28.png" alt="Where the Crawdads Sing" class="h-48 w-full object-cover rounded-md mb-4">
+                        <div class="flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-semibold text-purple-800">Where the Crawdads Sing</h3>
+                                <p class="text-sm text-gray-600 mb-2">by Delia Owens</p>
+                                <p class="text-purple-700 font-semibold mb-2">$13.00</p>
+                                <p class="text-sm text-gray-500 mb-4">A haunting and lyrical story about nature and mystery.</p>
+                            </div>
+                            <button
+                                class="add-to-cart w-full mt-2 bg-purple-600 hover:bg-indigo-700 text-white py-2 rounded-full text-sm"
+                                data-id="book3"
+                                data-title="Where the Crawdads Sing"
+                                data-price="13.00"
+                                data-image="./images/download-28.png"
+                            >
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Top Categories -->
+        <section class="py-12 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-purple-800 mb-8 text-center">Top Categories</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                    <!-- Fiction Collection -->
+                    <a href="./shop.html?genre=fiction" class="relative group pulse-hover" title="Explore Fiction Books">
+                        <img src="./images/illustration-book-cover-design-inspiration-2.jpg" alt="Fiction" class="w-full h-68 object-cover rounded-lg shadow-lg group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-semibold transform group-hover:scale-110 transition-transform duration-300">Fiction</h3>
+                        </div>
+                    </a>
+                    <!-- Mystery Collection -->
+                    <a href="./shop.html?genre=mystery" class="relative group pulse-hover" title="Explore Mystery Books">
+                        <img src="./images/a7916230aedcdce47a4dfbff5247f0ce.jpg" alt="Mystery" class="w-full h-68 object-cover rounded-lg shadow-lg group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-semibold transform group-hover:scale-110 transition-transform duration-300">Mystery</h3>
+                        </div>
+                    </a>
+                    <!-- Romance Collection -->
+                    <a href="./shop.html?genre=romance" class="relative group pulse-hover" title="Explore Romance Books">
+                        <img src="./images/TheKingsRose.jpg" alt="Romance" class="w-full h-68 object-cover rounded-lg shadow-lg group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <h3 class="text-white text-xl font-semibold transform group-hover:scale-110 transition-transform duration-300">Romance</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Reviews Section -->
+        <section class="py-16 bg-gradient-to-b from-white via-purple-50 to-white" data-aos="fade-up" data-aos-duration="1000">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-purple-800 mb-12">What Our Readers Are Saying</h2>
+                <div class="grid gap-10 md:grid-cols-3">
+                    <!-- Review Card 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center mb-4">
+                            <img src="https://i.pravatar.cc/50?img=1" alt="Reviewer 1" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-purple-700">Chiamaka O.</h4>
+                                <div class="text-yellow-500 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">“BookNest is my go-to for great reads. The recommendations feel personal, and I love the clean design!”</p>
+                    </div>
+                    <!-- Review Card 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center mb-4">
+                            <img src="https://i.pravatar.cc/50?img=5" alt="Reviewer 2" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-purple-700">Victor M.</h4>
+                                <div class="text-yellow-500 text-sm">★★★★☆</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">“The selection of books is amazing. I found titles I didn’t even know I needed. Wish the checkout was a bit faster though.”</p>
+                    </div>
+                    <!-- Review Card 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center mb-4">
+                            <img src="https://i.pravatar.cc/50?img=3" alt="Reviewer 3" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="text-lg font-semibold text-purple-700">Zainab A.</h4>
+                                <div class="text-yellow-500 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">“User-friendly and modern! I was able to borrow and track my order smoothly. Love the wish list feature.”</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Authors Section -->
+        <section class="py-24 bg-cover bg-center bg-no-repeat text-white" style="background-image: url('./images/abstract-gradient-neon-lights.jpg');" data-aos="fade-up">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16">Featured Authors</h2>
+                <div class="grid gap-12 md:grid-cols-3">
+                    <!-- Author Card 1 -->
+                    <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transform transition duration-700 hover:scale-105" data-aos="fade-up" data-aos-delay="100">
+                        <img src="./images/Chimamanda-Ngozi-Adichie-Clean.jpg" alt="Author 1" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-2xl font-semibold text-center text-purple-700">Chimamanda Adichie</h3>
+                        <p class="text-center text-sm text-gray-500 mb-2">Award-winning Nigerian Novelist</p>
+                        <p class="text-center text-sm text-gray-600">Author of “Half of a Yellow Sun” & “Americanah.” Blends history, feminism, and identity.</p>
+                    </div>
+                    <!-- Author Card 2 -->
+                    <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transform transition duration-700 hover:scale-105" data-aos="fade-up" data-aos-delay="200">
+                        <img src="./images/DTL_JamesClear_Arapawa_Dark.jpg" alt="Author 2" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-2xl font-semibold text-center text-purple-700">James Clear</h3>
+                        <p class="text-center text-sm text-gray-500 mb-2">Bestselling Self-Help Author</p>
+                        <p class="text-center text-sm text-gray-600">Author of “Atomic Habits.” Explains how tiny habits lead to big life changes.</p>
+                    </div>
+                    <!-- Author Card 3 -->
+                    <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transform transition duration-700 hover:scale-105" data-aos="fade-up" data-aos-delay="300">
+                        <img src="./images/delia-owens.jpg" alt="Author 3" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                        <h3 class="text-2xl font-semibold text-center text-purple-700">Delia Owens</h3>
+                        <p class="text-center text-sm text-gray-500 mb-2">Scientist & Novelist</p>
+                        <p class="text-center text-sm text-gray-600">Wrote “Where the Crawdads Sing.” Connects nature with emotional storytelling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- subscribe to our book section-->
+        <section class="bg-purple-50 py-16 animate-fadeInUp">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-purple-800 mb-4">
+                    Subscribe to Our BookNest Blog
+                </h2>
+                <p class="text-gray-700 mb-8">
+                    Stay updated with the latest book reviews, author interviews, reading tips, and exclusive content from BookNest.
+                </p>
+                <form id="newsletterForm" class="flex flex-col sm:flex-row justify-center gap-4">
+                    <input
+                        type="email"
+                        id="newsletterEmail"
+                        placeholder="Enter your email address"
+                        class="w-full sm:w-auto px-5 py-3 rounded-md border border-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                    >
+                    <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-md transition-all duration-300">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </section>
+        <!-- Footer Section with Custom Background Image Support -->
+        <footer class="text-white py-12 bg-cover bg-center bg-no-repeat" style="background-image: url('./images/abstract-gradient-neon-lights.jpg');">
+            <div class=" py-12">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Brand Info -->
+                        <div>
+                            <h2 class="text-2xl font-bold mb-4">BookNest</h2>
+                            <p class="text-gray-300">
+                                Your modern online book store. Discover new reads, join our community, and experience stories that stay with you.
+                            </p>
+                        </div>
+                        <!-- Quick Links -->
+                        <div class="align-middle">
+                            <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li>
+                                    <a href="./index.html" class="hover:text-white">Home</a>
+                                </li>
+                                <li>
+                                    <a href="./RECOMMENDATIONS.HTML" class="hover:text-white">Recommendations</a>
+                                </li>
+                                <li>
+                                    <a href="./about us.html" class="hover:text-white">About</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- Social Media -->
+                        <!-- Social Media -->
+                        <div class="text-center">
+                            <h3 class="text-xl font-semibold mb-4">Follow Us</h3>
+                            <div class="flex justify-center space-x-6 text-white">
+                                <!-- Facebook -->
+                                <a href="#" title="Facebook">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-6 w-6 hover:text-purple-300 transition"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M22 12a10 10 0 10-11.9 9.8v-6.9H8.1v-2.9h2V9.2c0-2 1.2-3.1 3-3.1.9 0 1.8.1 2.1.1v2.3h-1.2c-1 0-1.3.6-1.3 1.2v1.6h2.6l-.4 2.9h-2.2v6.9A10 10 0 0022 12z"/>
+                                    </svg>
+                                </a>
+                                <!-- Twitter -->
+                                <a href="#" title="Twitter">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-6 w-6 hover:text-purple-300 transition"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M8 19c7.5 0 11.6-6.2 11.6-11.6 0-.2 0-.3 0-.5A8.4 8.4 0 0022 4.8a8.1 8.1 0 01-2.3.6 4.1 4.1 0 001.8-2.3 8.2 8.2 0 01-2.6 1 4.1 4.1 0 00-7 3.8 11.7 11.7 0 01-8.5-4.3 4 4 0 001.3 5.4 4 4 0 01-1.8-.5v.1a4.1 4.1 0 003.3 4 4.2 4.2 0 01-1.8.1 4.1 4.1 0 003.8 2.8A8.3 8.3 0 013 17.3a11.6 11.6 0 006 1.8"/>
+                                    </svg>
+                                </a>
+                                <!-- Instagram -->
+                                <a href="#" title="Instagram">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-6 w-6 hover:text-purple-300 transition"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-2a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+                                    </svg>
+                                </a>
+                                <!-- LinkedIn -->
+                                <a href="#" title="LinkedIn">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-6 w-6 hover:text-purple-300 transition"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v14H0V8zm7 0h4.7v1.8h.1c.7-1.2 2.5-2.4 5.1-2.4 5.5 0 6.5 3.6 6.5 8.3V22h-5v-7.2c0-1.7 0-3.9-2.4-3.9-2.4 0-2.8 1.9-2.8 3.8V22H7V8z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bottom Bar -->
+                    <div class="mt-12 border-t border-gray-700 pt-6 text-center text-gray-300 text-sm">
+                        &copy; 2025 BookNest. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- AOS Animation JS -->
+        <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+        <script>
+  AOS.init();
+        </script>
+        <!-- Firebase App (core SDK) -->
+        <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+        <!-- Firestore SDK -->
+        <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"></script>
+        <script type="module" src="./js/script.js"></script>
+    </body>
+</html>
